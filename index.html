@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PROJECT MAAR — Live Market</title>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="src/styles/main.css">
+  <link rel="stylesheet" href="src/styles/toolbar.css">
+  <link rel="stylesheet" href="src/styles/table.css">
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <div class="logo-mark">M</div>
+    <div>
+      <div class="logo-text">PROJECT MAAR</div>
+      <div class="logo-sub">LIVE MARKET TERMINAL · FINNHUB</div>
+    </div>
+  </div>
+  <div class="header-right">
+    <div class="ws-status">
+      <div class="ws-dot" id="ws-dot"></div>
+      <span id="ws-label" style="color:var(--muted)">CONNECTING...</span>
+    </div>
+    <div class="header-clock" id="clock">--:--:-- EST</div>
+  </div>
+</header>
+
+<div class="ticker-wrap">
+  <div class="ticker-tape" id="ticker-tape">
+    <span class="ticker-item" style="color:var(--muted)">Connecting to Finnhub...</span>
+  </div>
+</div>
+
+<div class="toolbar">
+  <span class="toolbar-label">FILTER</span>
+  <div class="filter-pills">
+    <button class="pill active"       onclick="setFilter('all',this)">ALL</button>
+    <button class="pill" id="pill-gainers" onclick="setFilter('gainers',this)">▲ GAINERS</button>
+    <button class="pill" id="pill-losers"  onclick="setFilter('losers',this)">▼ LOSERS</button>
+    <button class="pill"              onclick="setFilter('hot',this)">🔥 MOST ACTIVE</button>
+    <button class="pill"              onclick="setFilter('near52h',this)">↑ NEAR 52W HIGH</button>
+    <button class="pill"              onclick="setFilter('big_move',this)">⚡ BIG MOVE &gt;2%</button>
+  </div>
+  <div class="toolbar-sep"></div>
+  <div class="search-box">
+    <span class="search-icon">⌕</span>
+    <input type="text" id="search-input" placeholder="Search symbol or name...">
+  </div>
+  <div class="toolbar-sep"></div>
+  <span class="toolbar-label">SORT</span>
+  <select class="sort-select" id="sort-select">
+    <option value="sym">SYMBOL A-Z</option>
+    <option value="price">PRICE</option>
+    <option value="chgPct" selected>CHG % TODAY</option>
+    <option value="chgAbs">CHG $ TODAY</option>
+    <option value="lastSize">LAST SIZE</option>
+    <option value="activityScore">TRADE ACTIVITY</option>
+  </select>
+  <button class="sort-dir-btn" id="sort-dir-btn" onclick="toggleSortDir()" title="Toggle sort direction">↓</button>
+  <span class="result-count" id="result-count">— stocks</span>
+</div>
+
+<main>
+  <div class="left-panel">
+    <div class="section-hdr">
+      <div class="section-title">SECURITIES — LIVE QUOTES</div>
+      <div class="connecting-badge" id="stream-badge">● CONNECTING</div>
+    </div>
+    <table class="stock-table">
+      <thead>
+        <tr>
+          <th onclick="setSort('sym')"     id="th-sym">SYMBOL <span class="sort-arrow"></span></th>
+          <th style="cursor:default">NAME</th>
+          <th onclick="setSort('price')"   id="th-price">PRICE <span class="sort-arrow"></span></th>
+          <th onclick="setSort('chgAbs')"  id="th-chgAbs">CHG <span class="sort-arrow"></span></th>
+          <th onclick="setSort('chgPct')"  id="th-chgPct">CHG % <span class="sort-arrow"></span></th>
+          <th onclick="setSort('lastSize')" id="th-lastSize">LAST SIZE <span class="sort-arrow"></span></th>
+          <th>LAST UPDATE</th>
+          <th>SESSION CHART</th>
+        </tr>
+      </thead>
+      <tbody id="stock-tbody"></tbody>
+    </table>
+    <div id="empty-state" class="empty-state" style="display:none">NO STOCKS MATCH CURRENT FILTERS</div>
+  </div>
+
+  <div class="right-panel">
+    <div class="panel-block">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+        <div class="section-title">INTRADAY — <span id="chart-sym" style="color:#fff">SELECT STOCK</span></div>
+        <div id="chart-chg" style="font-size:10px"></div>
+      </div>
+      <div class="chart-container">
+        <canvas id="main-chart"></canvas>
+      </div>
+    </div>
+    <div class="panel-block">
+      <div class="section-title">LIVE TRADE FEED</div>
+      <div class="trade-feed" id="trade-feed">
+        <div class="no-data">Waiting for trades...</div>
+      </div>
+    </div>
+    <div class="panel-block">
+      <div class="section-title">HEATMAP</div>
+      <div class="heatmap" id="heatmap"></div>
+    </div>
+  </div>
+</main>
+
+<script type="module" src="src/js/main.js"></script>
+</body>
+</html>

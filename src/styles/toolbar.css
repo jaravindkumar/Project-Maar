@@ -1,0 +1,95 @@
+/* ─── Filter / sort toolbar ──────────────────────────────────────────────── */
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 10px 24px;
+  background: var(--bg2);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 57px;
+  z-index: 150;
+}
+
+.toolbar-label {
+  font-size: 8px;
+  letter-spacing: 0.25em;
+  color: var(--muted);
+  margin-right: 2px;
+}
+
+/* ─── Filter pills ───────────────────────────────────────────────────────── */
+.filter-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+
+.pill {
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  padding: 4px 10px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-dim);
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s, background 0.15s;
+  font-family: 'IBM Plex Mono', monospace;
+}
+.pill:hover          { border-color: var(--muted); color: var(--text); }
+.pill.active         { border-color: var(--gold);  color: var(--gold);  background: #ffd60010; }
+.pill.active-green   { border-color: var(--green); color: var(--green); background: var(--green-dim); }
+.pill.active-red     { border-color: var(--red);   color: var(--red);   background: var(--red-dim); }
+
+/* ─── Separator ──────────────────────────────────────────────────────────── */
+.toolbar-sep { width: 1px; height: 20px; background: var(--border); margin: 0 4px; }
+
+/* ─── Search box ─────────────────────────────────────────────────────────── */
+.search-box {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--border);
+  padding: 4px 10px;
+  background: var(--bg3);
+}
+.search-box input {
+  background: none;
+  border: none;
+  outline: none;
+  color: var(--text);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  width: 120px;
+}
+.search-box input::placeholder { color: var(--muted); }
+.search-icon { color: var(--muted); font-size: 10px; }
+
+/* ─── Sort controls ──────────────────────────────────────────────────────── */
+.sort-select {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 4px 8px;
+  cursor: pointer;
+  letter-spacing: 0.08em;
+  outline: none;
+}
+
+.sort-dir-btn {
+  font-size: 11px;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  color: var(--text-dim);
+  width: 26px; height: 26px;
+  cursor: pointer;
+  display: grid; place-items: center;
+  transition: color 0.15s;
+}
+.sort-dir-btn:hover { color: var(--gold); }
+
+.result-count {
+  font-size: 9px;
+  color: var(--muted);
+  margin-left: auto;
+  letter-spacing: 0.1em;
+}
